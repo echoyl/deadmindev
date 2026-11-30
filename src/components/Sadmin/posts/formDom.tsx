@@ -287,6 +287,8 @@ export const getFormFieldColumns = (props: formFieldsProps) => {
               }
             } else {
               v.dependencies = names;
+              //searchselect 直接配置dependencies后无法通过props获取到names，所以配置到fieldProps中
+              v.fieldProps.dependencies = names;
             }
 
             //v.valueType = 'dependency';

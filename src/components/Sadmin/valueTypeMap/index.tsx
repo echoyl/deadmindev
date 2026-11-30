@@ -209,7 +209,7 @@ export default {
   },
   searchSelect: {
     formItemRender: (text, props) => {
-      return <SearchSelect {...props.fieldProps} dependencies={props?.dependencies} />;
+      return <SearchSelect {...props.fieldProps} />;
     },
     render: (text, props) => {
       return <SearchSelect {...props.fieldProps} value={text} readonly={true} />;
