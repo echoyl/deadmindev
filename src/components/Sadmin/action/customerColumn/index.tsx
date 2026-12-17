@@ -72,16 +72,32 @@ const CustomerColumnRender = (props) => {
       return <Divider key={i} orientation="vertical" />;
     } else if (item.domtype == 'timeline') {
       //处理icon
-
-      const name = item.props?.name || dataindex;
-      const timeline_items = record?.[name]?.map((it: any) => {
+      const { name, style, ...timelineProps } = item.props || {};
+      const fieldName = name || dataindex;
+      const timelineData = record?.[fieldName];
+      const timeline_items = (Array.isArray(timelineData) ? timelineData : []).map((it: any) => {
         const new_it = { ...it };
-        if (new_it.icon) {
-          new_it.icon = parseIcon(it.icon);
+        //兼容icon和dot两种图标配置，统一解析为icon，避免二者同时存在时图标样式重复渲染
+        const rawIcon = new_it.icon ?? new_it.dot;
+        delete new_it.dot;
+        delete new_it.icon;
+        if (rawIcon) {
+          const parsedIcon = parseIcon(rawIcon);
+          if (React.isValidElement(parsedIcon) || typeof parsedIcon === 'string') {
+            new_it.icon = parsedIcon;
+          }
         }
         return new_it;
       });
-      return <Timeline style={{ paddingTop: 10 }} key={i} items={timeline_items} {...item.props} />;
+      return (
+        <Timeline
+          key={i}
+          variant="outlined"
+          style={{ paddingTop: 10, ...style }}
+          {...timelineProps}
+          items={timeline_items}
+        />
+      );
     } else if (item.domtype == 'button' || item.domtype == 'text') {
       //tooltip也支持变量读取
       if (
